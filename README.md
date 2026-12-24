@@ -159,6 +159,16 @@ Bu ekran, kullanıcıların 5 harfli İngilizce kelimeleri tahmin etmeye çalı�
 
 
 
+## 🔑 Kurulum
+
+Hikâye oluşturma özelliği OpenRouter kullanır. Kendi anahtarını proje kökündeki `local.properties` dosyasına ekle:
+
+```properties
+OPEN_ROUTER_API_KEY=kendi_anahtarin
+```
+
+`local.properties` Git tarafından yok sayılır. Anahtar derlenen APK'nın içinde yer aldığı için uygulama yayımlanacaksa istekler bir sunucu üzerinden yapılmalıdır.
+
 ## 📄 Lisans
 ```text
 Bu proje eğitim ve kişisel kullanım amacıyla geliştirilmiştir.İzinsiz dağıtılması veya kullanılması önerilmez.
