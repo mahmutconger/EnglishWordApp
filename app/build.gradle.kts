@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android") version "2.1.0"
@@ -5,6 +7,12 @@ plugins {
     id ("kotlin-kapt")
 }
 
+
+// Gizli anahtarlar depoya girmeyen local.properties dosyasından okunur.
+val localProperties = Properties().apply {
+    val dosya = rootProject.file("local.properties")
+    if (dosya.exists()) dosya.inputStream().use { load(it) }
+}
 
 android {
     namespace = "com.anlarsinsoftware.englishwordsapp"
@@ -18,6 +26,9 @@ android {
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+
+        val openRouterApiKey = localProperties.getProperty("OPEN_ROUTER_API_KEY", "")
+        buildConfigField("String", "OPEN_ROUTER_API_KEY", "\"$openRouterApiKey\"")
     }
 
     buildTypes {
@@ -31,6 +42,7 @@ android {
     }
     buildFeatures {
         viewBinding = true
+        buildConfig = true
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_1_8
